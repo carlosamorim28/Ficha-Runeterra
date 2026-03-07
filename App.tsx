@@ -392,13 +392,14 @@ export default function App() {
     if (spell.castMode === 'save') {
         return 8 + total + getEquipmentBonus('spellDC');
     }
-    return total + getEquipmentBonus('attack');
+    return total + getEquipmentBonus('spellAttack');
   };
 
   const calculateSpellEffectBonus = (spell: Spell) => {
       let total = 0;
       total += getAttrMod(spell.attr1); 
       spell.effectBonuses.forEach(b => total += b.value);
+      total += getEquipmentBonus('spellDamage');
       return total;
   };
 

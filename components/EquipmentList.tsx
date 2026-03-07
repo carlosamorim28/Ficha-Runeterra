@@ -22,15 +22,18 @@ import { EquipmentEntry } from '../types';
 import { SectionHeader } from './SectionHeader';
 import { ATTRIBUTE_LABELS, INITIAL_SKILLS } from '../constants';
 
+interface SortableItemProps {
+  key?: any;
+  item: EquipmentEntry;
+  onRemove: (id: string) => void;
+  onUpdate: (id: string, field: keyof EquipmentEntry, val: any) => void;
+}
+
 const SortableItem = ({ 
   item, 
   onRemove, 
   onUpdate 
-}: { 
-  item: EquipmentEntry; 
-  onRemove: (id: string) => void; 
-  onUpdate: (id: string, field: keyof EquipmentEntry, val: any) => void;
-}) => {
+}: SortableItemProps) => {
   const {
     attributes,
     listeners,
@@ -83,8 +86,10 @@ const SortableItem = ({
           className="text-[9px] uppercase font-bold text-slate-500 bg-white border border-slate-200 rounded px-1 py-0.5 focus:outline-none max-w-[80px]"
         >
           <option value="none">Sem Bônus</option>
-          <option value="attack">Acerto</option>
-          <option value="damage">Dano</option>
+          <option value="attack">Acerto (Arma)</option>
+          <option value="damage">Dano (Arma)</option>
+          <option value="spellAttack">Acerto (Magia)</option>
+          <option value="spellDamage">Dano (Magia)</option>
           <option value="spellDC">CD Magia</option>
           <option value="ac">Armadura</option>
           <option value="hp">Vida (PV)</option>

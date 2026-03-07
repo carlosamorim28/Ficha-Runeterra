@@ -103,6 +103,8 @@ export type BonusType =
   | "none"
   | "attack"
   | "damage"
+  | "spellAttack"
+  | "spellDamage"
   | "spellDC"
   | "ac"
   | "hp"

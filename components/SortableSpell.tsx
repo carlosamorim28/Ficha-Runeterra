@@ -7,6 +7,17 @@ import { Spell } from '../types';
 import { AttrSelect } from './AttrSelect';
 import { BonusList } from './BonusList';
 
+interface SortableSpellProps {
+  key?: any;
+  spell: Spell;
+  castValue: number;
+  effectBonus: number;
+  effectFormula: string;
+  updateSpell: (id: string, field: keyof Spell, value: any) => void;
+  removeSpell: (id: string) => void;
+  rollDice: (title: string, diceString: string | number, type?: 'd20' | 'damage') => void;
+}
+
 export const SortableSpell = ({ 
   spell, 
   castValue, 
@@ -15,15 +26,7 @@ export const SortableSpell = ({
   updateSpell, 
   removeSpell, 
   rollDice 
-}: { 
-  spell: Spell; 
-  castValue: number; 
-  effectBonus: number; 
-  effectFormula: string; 
-  updateSpell: (id: string, field: keyof Spell, value: any) => void;
-  removeSpell: (id: string) => void;
-  rollDice: (title: string, diceString: string | number, type?: 'd20' | 'damage') => void;
-}) => {
+}: SortableSpellProps) => {
   const {
     attributes,
     listeners,

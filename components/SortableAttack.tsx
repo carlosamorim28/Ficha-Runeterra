@@ -7,6 +7,17 @@ import { Attack, AttributeKey } from '../types';
 import { AttrSelect } from './AttrSelect';
 import { BonusList } from './BonusList';
 
+interface SortableAttackProps {
+  key?: any;
+  atk: Attack;
+  accBonus: number;
+  dmgBonus: number;
+  dmgFormula: string;
+  updateAttack: (id: string, field: keyof Attack, value: any) => void;
+  removeAttack: (id: string) => void;
+  rollDice: (title: string, diceString: string | number, type?: 'd20' | 'damage') => void;
+}
+
 export const SortableAttack = ({ 
   atk, 
   accBonus, 
@@ -15,15 +26,7 @@ export const SortableAttack = ({
   updateAttack, 
   removeAttack, 
   rollDice 
-}: { 
-  atk: Attack; 
-  accBonus: number; 
-  dmgBonus: number; 
-  dmgFormula: string; 
-  updateAttack: (id: string, field: keyof Attack, value: any) => void;
-  removeAttack: (id: string) => void;
-  rollDice: (title: string, diceString: string | number, type?: 'd20' | 'damage') => void;
-}) => {
+}: SortableAttackProps) => {
   const {
     attributes,
     listeners,

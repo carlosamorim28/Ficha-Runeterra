@@ -21,19 +21,22 @@ import { CSS } from '@dnd-kit/utilities';
 import { ItemEntry } from '../types';
 import { SectionHeader } from './SectionHeader';
 
+interface SortableItemProps {
+  key?: any;
+  item: ItemEntry;
+  onRemove: (id: string) => void;
+  onUpdate: (id: string, field: keyof ItemEntry, val: string) => void;
+  placeholderTitle: string;
+  placeholderDesc: string;
+}
+
 const SortableItem = ({ 
   item, 
   onRemove, 
   onUpdate,
   placeholderTitle,
   placeholderDesc
-}: { 
-  item: ItemEntry; 
-  onRemove: (id: string) => void; 
-  onUpdate: (id: string, field: keyof ItemEntry, val: string) => void;
-  placeholderTitle: string;
-  placeholderDesc: string;
-}) => {
+}: SortableItemProps) => {
   const {
     attributes,
     listeners,
