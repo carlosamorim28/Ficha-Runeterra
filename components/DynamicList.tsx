@@ -1,5 +1,5 @@
-import React from 'react';
-import { Plus, Trash2, GripVertical } from 'lucide-react';
+import React, { useState } from 'react';
+import { Plus, Trash2, GripVertical, ChevronDown, ChevronRight } from 'lucide-react';
 import TextareaAutosize from 'react-textarea-autosize';
 import {
   DndContext, 
@@ -46,6 +46,8 @@ const SortableItem = ({
     isDragging
   } = useSortable({ id: item.id });
 
+  const [isExpanded, setIsExpanded] = useState(false);
+
   const style = {
     transform: CSS.Transform.toString(transform),
     transition,
@@ -64,6 +66,12 @@ const SortableItem = ({
           <div {...attributes} {...listeners} className="cursor-grab active:cursor-grabbing text-slate-300 hover:text-slate-500 transition-colors">
             <GripVertical size={14} />
           </div>
+          <button 
+            onClick={() => setIsExpanded(!isExpanded)} 
+            className="text-slate-400 hover:text-slate-600 transition-colors"
+          >
+            {isExpanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
+          </button>
           <input 
             type="text" 
             className="w-full bg-transparent border-b border-slate-200 focus:border-cyan-500 focus:outline-none text-[11px] font-bold font-tech uppercase text-slate-800 placeholder-slate-400"
@@ -74,13 +82,15 @@ const SortableItem = ({
         </div>
         <button onClick={() => onRemove(item.id)} className="text-slate-300 hover:text-red-500 ml-2 transition-colors shrink-0"><Trash2 size={12}/></button>
       </div>
-      <TextareaAutosize 
-        className="w-full bg-transparent resize-none text-[10px] text-slate-600 focus:outline-none placeholder-slate-300 pl-5"
-        minRows={2}
-        placeholder={placeholderDesc}
-        value={item.description}
-        onChange={(e) => onUpdate(item.id, 'description', e.target.value)}
-      />
+      {isExpanded && (
+        <TextareaAutosize 
+          className="w-full bg-transparent resize-none text-[10px] text-slate-600 focus:outline-none placeholder-slate-300 pl-5 mt-1"
+          minRows={2}
+          placeholder={placeholderDesc}
+          value={item.description}
+          onChange={(e) => onUpdate(item.id, 'description', e.target.value)}
+        />
+      )}
     </div>
   );
 };

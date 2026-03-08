@@ -1,5 +1,5 @@
-import React from 'react';
-import { Plus, Trash2, Backpack, GripVertical } from 'lucide-react';
+import React, { useState } from 'react';
+import { Plus, Trash2, Backpack, GripVertical, ChevronDown, ChevronRight } from 'lucide-react';
 import TextareaAutosize from 'react-textarea-autosize';
 import {
   DndContext, 
@@ -43,6 +43,8 @@ const SortableItem = ({
     isDragging
   } = useSortable({ id: item.id });
 
+  const [isExpanded, setIsExpanded] = useState(false);
+
   const style = {
     transform: CSS.Transform.toString(transform),
     transition,
@@ -61,6 +63,12 @@ const SortableItem = ({
           <div {...attributes} {...listeners} className="cursor-grab active:cursor-grabbing text-slate-300 hover:text-slate-500 transition-colors">
             <GripVertical size={14} />
           </div>
+          <button 
+            onClick={() => setIsExpanded(!isExpanded)} 
+            className="text-slate-400 hover:text-slate-600 transition-colors"
+          >
+            {isExpanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
+          </button>
           <input 
             type="checkbox" 
             checked={item.isEquipped} 
@@ -79,76 +87,80 @@ const SortableItem = ({
         <button onClick={() => onRemove(item.id)} className="text-slate-300 hover:text-red-500 ml-2 transition-colors shrink-0"><Trash2 size={12}/></button>
       </div>
       
-      <div className="flex flex-wrap gap-1 mb-1 mt-1 pl-5">
-        <select 
-          value={item.bonusType} 
-          onChange={(e) => onUpdate(item.id, 'bonusType', e.target.value)}
-          className="text-[9px] uppercase font-bold text-slate-500 bg-white border border-slate-200 rounded px-1 py-0.5 focus:outline-none max-w-[80px]"
-        >
-          <option value="none">Sem Bônus</option>
-          <option value="attack">Acerto (Arma)</option>
-          <option value="damage">Dano (Arma)</option>
-          <option value="spellAttack">Acerto (Magia)</option>
-          <option value="spellDamage">Dano (Magia)</option>
-          <option value="spellDC">CD Magia</option>
-          <option value="ac">Armadura</option>
-          <option value="hp">Vida (PV)</option>
-          <option value="skill">Perícia</option>
-          <option value="save">Resistência</option>
-        </select>
-        
-        {item.bonusType !== 'none' && (
-          <>
-            {(item.bonusType === 'skill' || item.bonusType === 'save') && (
-              <select
-                value={item.bonusTarget || ''}
-                onChange={(e) => onUpdate(item.id, 'bonusTarget', e.target.value)}
-                className="text-[9px] uppercase font-bold text-slate-500 bg-white border border-slate-200 rounded px-1 py-0.5 focus:outline-none max-w-[80px]"
-              >
-                <option value="">Alvo...</option>
-                {item.bonusType === 'skill' && Object.entries(INITIAL_SKILLS).map(([k, v]) => (
-                  <option key={k} value={k}>{v.name}</option>
-                ))}
-                {item.bonusType === 'save' && Object.entries(ATTRIBUTE_LABELS).map(([k, v]) => (
-                  <option key={k} value={k}>{v}</option>
-                ))}
-              </select>
-            )}
-
+      {isExpanded && (
+        <>
+          <div className="flex flex-wrap gap-1 mb-1 mt-1 pl-5">
             <select 
-              value={item.bonusSource} 
-              onChange={(e) => onUpdate(item.id, 'bonusSource', e.target.value)}
-              className="text-[9px] uppercase font-bold text-slate-500 bg-white border border-slate-200 rounded px-1 py-0.5 focus:outline-none"
+              value={item.bonusType} 
+              onChange={(e) => onUpdate(item.id, 'bonusType', e.target.value)}
+              className="text-[9px] uppercase font-bold text-slate-500 bg-white border border-slate-200 rounded px-1 py-0.5 focus:outline-none max-w-[80px]"
             >
-              <option value="flat">Fixo</option>
-              <option value="prof">Prof.</option>
-              <option value="for">FOR</option>
-              <option value="des">DES</option>
-              <option value="con">CON</option>
-              <option value="int">INT</option>
-              <option value="sab">SAB</option>
-              <option value="car">CAR</option>
+              <option value="none">Sem Bônus</option>
+              <option value="attack">Acerto (Arma)</option>
+              <option value="damage">Dano (Arma)</option>
+              <option value="spellAttack">Acerto (Magia)</option>
+              <option value="spellDamage">Dano (Magia)</option>
+              <option value="spellDC">CD Magia</option>
+              <option value="ac">Armadura</option>
+              <option value="hp">Vida (PV)</option>
+              <option value="skill">Perícia</option>
+              <option value="save">Resistência</option>
             </select>
             
-            {item.bonusSource === 'flat' && (
-              <input 
-                type="number" 
-                className="w-10 text-[10px] text-center font-bold bg-white border border-slate-200 rounded px-1 py-0.5 focus:outline-none"
-                value={item.bonusValue}
-                onChange={(e) => onUpdate(item.id, 'bonusValue', parseInt(e.target.value) || 0)}
-              />
-            )}
-          </>
-        )}
-      </div>
+            {item.bonusType !== 'none' && (
+              <>
+                {(item.bonusType === 'skill' || item.bonusType === 'save') && (
+                  <select
+                    value={item.bonusTarget || ''}
+                    onChange={(e) => onUpdate(item.id, 'bonusTarget', e.target.value)}
+                    className="text-[9px] uppercase font-bold text-slate-500 bg-white border border-slate-200 rounded px-1 py-0.5 focus:outline-none max-w-[80px]"
+                  >
+                    <option value="">Alvo...</option>
+                    {item.bonusType === 'skill' && Object.entries(INITIAL_SKILLS).map(([k, v]) => (
+                      <option key={k} value={k}>{v.name}</option>
+                    ))}
+                    {item.bonusType === 'save' && Object.entries(ATTRIBUTE_LABELS).map(([k, v]) => (
+                      <option key={k} value={k}>{v}</option>
+                    ))}
+                  </select>
+                )}
 
-      <TextareaAutosize 
-        className="w-full bg-transparent resize-none text-[10px] text-slate-600 focus:outline-none placeholder-slate-300 mt-1 pl-5"
-        minRows={1}
-        placeholder="Descrição..."
-        value={item.description}
-        onChange={(e) => onUpdate(item.id, 'description', e.target.value)}
-      />
+                <select 
+                  value={item.bonusSource} 
+                  onChange={(e) => onUpdate(item.id, 'bonusSource', e.target.value)}
+                  className="text-[9px] uppercase font-bold text-slate-500 bg-white border border-slate-200 rounded px-1 py-0.5 focus:outline-none"
+                >
+                  <option value="flat">Fixo</option>
+                  <option value="prof">Prof.</option>
+                  <option value="for">FOR</option>
+                  <option value="des">DES</option>
+                  <option value="con">CON</option>
+                  <option value="int">INT</option>
+                  <option value="sab">SAB</option>
+                  <option value="car">CAR</option>
+                </select>
+                
+                {item.bonusSource === 'flat' && (
+                  <input 
+                    type="number" 
+                    className="w-10 text-[10px] text-center font-bold bg-white border border-slate-200 rounded px-1 py-0.5 focus:outline-none"
+                    value={item.bonusValue}
+                    onChange={(e) => onUpdate(item.id, 'bonusValue', parseInt(e.target.value) || 0)}
+                  />
+                )}
+              </>
+            )}
+          </div>
+
+          <TextareaAutosize 
+            className="w-full bg-transparent resize-none text-[10px] text-slate-600 focus:outline-none placeholder-slate-300 mt-1 pl-5"
+            minRows={1}
+            placeholder="Descrição..."
+            value={item.description}
+            onChange={(e) => onUpdate(item.id, 'description', e.target.value)}
+          />
+        </>
+      )}
     </div>
   );
 };
